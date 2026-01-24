@@ -1,0 +1,28 @@
+*{
+    padding: 0px;
+    margin: 0px;
+    box-sizing: none;
+}
+
+header{
+    border: 100%;
+    background-color: rgba(33, 28, 28, 0.653);
+    display: auto;
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 20px;
+    border-radius: 5px;
+}
+
+header a{
+    margin: 0.5%;
+    text-decoration: none;
+    color: white;
+    top: 0%;
+}
+
+header a:hover{
+    text-transform: uppercase;
+    text-align: top;
+
+}
