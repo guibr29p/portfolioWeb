@@ -1,0 +1,6 @@
+#contatos{
+    display: auto;
+    flex-direction: row;
+    justify-content: flex-end;
+    
+}
