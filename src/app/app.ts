@@ -1,16 +1,19 @@
-import { AfterViewInit, Component, ElementRef, ViewChild, viewChild } from '@angular/core';
-import { RouterOutlet, RouterLink } from '@angular/router';
+import { AfterViewInit, Component, ElementRef, Query, QueryList, ViewChild, viewChild } from '@angular/core';
+import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
+
+
 
 
 @Component({
   selector: 'app-root',
+  standalone: true,
   imports: [RouterOutlet, RouterLink],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 
-export class App{
-  activeBorder: HTMLAnchorElement | null = null
+export class App implements AfterViewInit{
+  itemAtivo: HTMLAnchorElement | null = null
   items = [
     {
       text: 'sobre',
@@ -26,24 +29,29 @@ export class App{
     }
   ]
 
-  @ViewChild('header-menu') topMenu!: [ElementRef];
-
   constructor(){}
 
-  AlterBorder(htmlElement: HTMLAnchorElement): void{
-    if (htmlElement != this.activeBorder){
-      if (this.activeBorder != null){
-        this.activeBorder.style.background = 'none'
-      }
+  @ViewChild('link', { read: ElementRef })
+  links!: QueryList<ElementRef<HTMLAnchorElement>>;
 
-      this.activeBorder = htmlElement
-      htmlElement.style.backgroundColor = 'red' 
-      htmlElement.style.borderRadius = '10px'
-      htmlElement.style.padding = '10px'
-      htmlElement.style.marginTop = '-3px'
-    }
-    else{
+  ngAfterViewInit(): void {
+    const first = this.links && this.links.first;
+    console.log(this.links.first)
+    if (!first) {
       return
     }
+    this.AlterBorder(first.nativeElement);
+  }
+
+  AlterBorder(htmlElement: HTMLAnchorElement): void{
+    if (htmlElement == this.itemAtivo){
+      return
+    }
+    if (this.itemAtivo != null){
+      this.itemAtivo.className = "";
+    }
+
+    this.itemAtivo = htmlElement;
+    htmlElement.className = "active";
   }
 }

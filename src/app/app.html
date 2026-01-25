@@ -1,7 +1,17 @@
 
 <Header #headerMenu>
-  @for (item of items; track $index) {
-    <a #contatolinkref [routerLink]="[item.path]" (click)="AlterBorder(contatolinkref)">{{item.text}}</a>
-  }
+  <nav>
+    @for (item of items; track $index) {
+      <a #link 
+        [routerLink]="[item.path]" 
+        (click)="AlterBorder(link)"
+        [class.active]="itemAtivo === link"
+        class="contato"
+        class="contato-link">
+        {{item.text}}
+      </a>
+    }
+  </nav>
+  
 </Header>
 <router-outlet></router-outlet>
