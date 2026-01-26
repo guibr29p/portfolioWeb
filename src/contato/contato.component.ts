@@ -6,9 +6,15 @@ import { Component } from "@angular/core";
     styleUrls: ["./contato.component.css"]
 })
 
+type Contato = {
+  redeName: string;
+  indentificador: string;
+  url: string;
+  img: string;
+};
 
 export class contatoComponent{
-    contatos = [
+    contatos: Contato[] = [
         {
             redeName: 'Instagram',
             indentificador: "guibr29p",
@@ -19,19 +25,19 @@ export class contatoComponent{
             redeName: 'X',
             indentificador: 'PlaceHoldin',
             url: 'https://x.com/?lang=pt',
-            img: 'ulr imagem aqui'
+            img: ''
         },
         {
             redeName: 'Facebook',
             indentificador: "Guilherme Marques",
             url: 'https://www.facebook.com/profile.php?id=100028434872015',
-            img: 'ulr imagem aqui'
+            img: ''
         },
         {
             redeName: 'Linkedin',
             indentificador: 'Guilherme Cardozo',
             url: 'https://www.linkedin.com/in/guilherme-marques-8049b82b6/',
-            img: ''
+            img: 'a'
         }
     ]
 }
