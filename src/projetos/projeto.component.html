@@ -1,0 +1,20 @@
+<div class="introducao"> 
+    <h1>projetos</h1>
+    <p>
+        Nesta seção estão reunidos projetos que desenvolvi com foco em aprendizado, prática e aplicação de conceitos técnicos. Eles envolvem diferentes desafios e tecnologias, 
+        demonstrando minha capacidade de analisar problemas, criar soluções eficientes e evoluir continuamente como desenvolvedor.
+    </p>
+</div>
+
+<div id="projetos-container">
+    @for (projeto of projetos; track $index) {
+        <a [href]="projeto.nome" class="projeto">
+            <div class="img-box">
+                <img src="/assets/projeto/geradorDeSimulado.png">
+            </div>
+            <p class="resDescr">
+                {{projeto.resDescr}}
+            </p>
+        </a>
+    }
+</div>
