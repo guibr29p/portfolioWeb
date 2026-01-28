@@ -12,7 +12,7 @@ import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
   styleUrl: './app.css'
 })
 
-export class App implements AfterViewInit{
+export class App{
   itemAtivo: HTMLAnchorElement | null = null
   items = [
     {
@@ -21,7 +21,7 @@ export class App implements AfterViewInit{
     },
     {
       text: 'Projetos',
-      path: 'contato'
+      path: 'projeto'
     },
     {
       text: 'Contatos',
@@ -31,18 +31,7 @@ export class App implements AfterViewInit{
 
   constructor(){}
 
-  @ViewChild('link', { read: ElementRef })
-  links!: QueryList<ElementRef<HTMLAnchorElement>>;
-
-  ngAfterViewInit(): void {
-    const first = this.links && this.links.first;
-    console.log(this.links.first)
-    if (!first) {
-      return
-    }
-    this.AlterBorder(first.nativeElement);
-  }
-
+  //aterer class id=active
   AlterBorder(htmlElement: HTMLAnchorElement): void{
     if (htmlElement == this.itemAtivo){
       return
