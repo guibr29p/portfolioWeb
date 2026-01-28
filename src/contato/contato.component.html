@@ -1,10 +1,10 @@
-<div id="contatos-container">
-    <article id="contatos">
+<article>
+    <div id="contatos-container">
         @for(contato of contatos; track contato.redeName){
-            <a [href]="contato.url" [id]="contato.redeName">
+            <a [href]="contato.url" [id]="contato.redeName" class="contato">
                 <h5><img [src]="contato.img" width="25" height="25" alt=""> {{contato.redeName}}</h5>
                 <p>{{contato.indentificador}}</p>
             </a>
         }
-    </article>
-</div>
+    </div>
+</article>

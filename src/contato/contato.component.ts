@@ -1,17 +1,11 @@
 import { Component } from "@angular/core";
 
+
 @Component({
     selector: "contatoComponent",
     templateUrl: "./contato.component.html",
     styleUrls: ["./contato.component.css"]
 })
-
-type Contato = {
-  redeName: string;
-  indentificador: string;
-  url: string;
-  img: string;
-};
 
 export class contatoComponent{
     contatos: Contato[] = [
@@ -38,6 +32,6 @@ export class contatoComponent{
             indentificador: 'Guilherme Cardozo',
             url: 'https://www.linkedin.com/in/guilherme-marques-8049b82b6/',
             img: 'a'
-        }
+        },
     ]
 }

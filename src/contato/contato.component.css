@@ -1,6 +1,19 @@
-#contatos{
-    display: auto;
+#contatos-container{
+    display: flex;
     flex-direction: row;
-    justify-content: flex-end;
-    
+    justify-content: flex-start;
+}
+
+.contato{    
+    text-decoration: none;
+    background-color: rgb(45, 44, 44);
+    margin-right: 3%;
+    margin-top: 2%;
+    border-image: none;
+    color: white;
+    background-size: 100px;
+}
+
+.contato:hover{
+    background-color: rgba(255, 255, 255, 0.316);
 }
